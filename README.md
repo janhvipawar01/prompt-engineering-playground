@@ -1,87 +1,233 @@
-# 🧠 PromptLab – Local AI Prompt Engineering Playground
+# 🧠 PromptLab – GenAI Prompt Engineering Playground
 
-PromptLab is a local AI-powered prompt engineering playground built using Python, Streamlit and Ollama.
+An interactive, local AI-powered Prompt Engineering Playground built using **Python, Streamlit, Ollama, and Llama 3.2 3B**.
 
-It allows users to experiment with different prompting techniques, control model temperature, monitor token usage and generate responses using a locally hosted Large Language Model (LLM).
+PromptLab allows users to experiment with different prompting techniques, generate AI responses, configure model parameters, and monitor token usage and response performance through an interactive dashboard.
 
-## 🚀 Features
+This project demonstrates practical applications of Generative AI and Large Language Models (LLMs), with a focus on understanding how different prompting techniques influence AI-generated responses.
 
-- **General-purpose AI assistant:** Ask questions across different subjects and categories.
-- **Prompt Engineering:** Experiment with Zero-shot, One-shot and Few-shot prompting.
-- **Temperature Control:** Adjust response creativity and variation.
-- **Input Token Budget:** Set an estimated maximum input token budget.
-- **Output Token Budget:** Control the maximum number of generated tokens.
-- **Token Analytics:** View estimated and actual token usage reported by Ollama.
-- **Response Time Tracking:** Measure AI response generation time.
-- **Experiment Export:** Download prompt and response details as JSON.
-- **Local AI Inference:** Run the model locally using Ollama.
+---
+
+## 📸 Application Screenshots
+
+### 1. PromptLab Dashboard
+
+The main dashboard provides an interactive interface to configure the local AI model and experiment with prompt engineering.
+
+![PromptLab Dashboard](screenshots/dashboard-model.png)
+
+### 2. Model Configuration
+
+Configure the local Ollama model and select the prompting technique.
+
+![Model Configuration](screenshots/Dashboard-Model-Configuration.png)
+
+### 3. Generation Settings
+
+Adjust temperature and configure input and output token budgets to experiment with LLM generation.
+
+![Generation Settings](screenshots/Dashboard-Generation-Settings.png)
+
+---
+
+## 🧪 Prompt Engineering Experiments
+
+PromptLab demonstrates three fundamental prompt engineering techniques using the Llama 3.2 3B model.
+
+### 1. Zero-Shot Prompting
+
+**Concept:** The model receives an instruction or question without any examples.
+
+**Example prompt:**
+
+> Explain Generative AI to a 15-year-old student. Use a simple real-world example and explain how it differs from traditional AI.
+
+**Prompt:**
+
+![Zero-Shot Prompt](screenshots/Zero-Shot.png)
+
+**AI-Generated Response:**
+
+![Zero-Shot Output](screenshots/Zero-Shot-Output.png)
+
+### 2. One-Shot Prompting
+
+**Concept:** The model receives one example to understand the expected response format or style.
+
+**Example prompt:**
+
+> Explain what an API is using a simple real-world analogy.
+
+**Prompt:**
+
+![One-Shot Prompt](screenshots/One-Shot.png)
+
+**AI-Generated Response:**
+
+![One-Shot Output](screenshots/One-Shot-Output.png)
+
+### 3. Few-Shot Prompting
+
+**Concept:** The model receives multiple examples to guide its response toward a particular format or pattern.
+
+**Example prompt:**
+
+> Explain Machine Learning, Deep Learning, and Generative AI. For each, provide a definition and one real-world example.
+
+**Prompt:**
+
+![Few-Shot Prompt](screenshots/Few-Shot.png)
+
+**AI-Generated Response:**
+
+![Few-Shot Output](screenshots/Few-Shot-Output.png)
+
+---
+
+## 📊 Token Analytics and Model Performance
+
+PromptLab provides token-related information and response performance metrics to help understand LLM usage.
+
+The application displays:
+
+- Input token count
+- Output token count
+- Estimated token usage
+- Input token budget
+- Output token budget
+- Response latency
+- AI-generated response
+- Downloadable experiment results in JSON format
+
+![Token Analytics](screenshots/token-analytics.png)
+
+**Note:** Token estimates generated using tiktoken may differ from the actual tokenizer used by Llama 3.2. The input token budget is an application-level estimate, not a modification of the model's context window.
+
+---
+
+## ✨ Key Features
+
+- **Local LLM Integration:** Generate responses using Ollama and Llama 3.2 3B.
+- **Zero-Shot Prompting:** Generate responses without providing examples.
+- **One-Shot Prompting:** Guide responses using a single example.
+- **Few-Shot Prompting:** Guide responses using multiple examples.
+- **Temperature Control:** Adjust response variability and creativity.
+- **Token Budget Management:** Configure input and output token budgets.
+- **Token Analytics:** Monitor estimated and actual token usage where available.
+- **Response Latency:** Track the time taken to generate responses.
+- **Experiment Export:** Download experiment results in JSON format.
+- **Interactive Dashboard:** Explore prompt engineering through a Streamlit interface.
+- **Local AI Inference:** Run the language model locally without depending on a hosted LLM API.
+
+---
 
 ## 🛠️ Technologies Used
 
 | Technology | Purpose |
 |---|---|
-| Python | Application logic |
-| Streamlit | User interface |
-| Ollama | Local LLM integration |
-| Llama 3.2 (3B) | Language model |
-| Tiktoken | Token estimation |
+| Python | Application development |
+| Streamlit | Interactive web interface |
+| Ollama | Local LLM execution |
+| Llama 3.2 3B | Large Language Model |
+| tiktoken | Token estimation |
+| Git | Version control |
+| GitHub | Source code hosting |
 
-## 📁 Project Structure
+---
+
+## 🧠 Prompt Engineering Techniques
+
+| Technique | Description |
+|---|---|
+| Zero-Shot | Generate responses without examples |
+| One-Shot | Provide one example to guide the response |
+| Few-Shot | Provide multiple examples to guide the response |
+
+These techniques demonstrate how instructions and examples can influence the structure and consistency of LLM responses.
+
+---
+
+## 📂 Project Structure
 
 ```text
 prompt-engineering-playground/
 │
+├── screenshots/
+│   ├── dashboard-overview.png
+│   ├── model-configuration.png
+│   ├── generation-settings.png
+│   │
+│   ├── zero-shot-prompt.png
+│   ├── zero-shot-output.png
+│   │
+│   ├── one-shot-prompt.png
+│   ├── one-shot-output.png
+│   │
+│   ├── few-shot-prompt.png
+│   ├── few-shot-output.png
+│   │
+│   └── token-analytics.png
+│
 ├── app.py
 ├── requirements.txt
 ├── README.md
-├── .gitignore
-└── venv/
+└── .gitignore
 ```
+
+---
 
 ## ⚙️ Installation and Setup
 
-### 1. Clone the repository
+### Prerequisites
+
+- Python 3.10 or later
+- Git
+- Ollama installed on your system
+- Llama 3.2 3B model
+
+### Step 1: Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/YOUR_GITHUB_USERNAME/prompt-engineering-playground.git
+```
+
+Navigate to the project directory:
+
+```bash
 cd prompt-engineering-playground
 ```
 
-### 2. Create a virtual environment
+Replace `YOUR_GITHUB_USERNAME` with your GitHub username.
+
+### Step 2: Create a virtual environment
 
 ```bash
 python -m venv venv
 ```
 
-### 3. Activate the virtual environment
+### Step 3: Activate the virtual environment
 
-Windows PowerShell:
+**Windows PowerShell:**
 
 ```powershell
 .\venv\Scripts\Activate.ps1
 ```
 
-### 4. Install dependencies
+### Step 4: Install dependencies
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
-### 5. Install Ollama
-
-Download and install Ollama:
-
-https://ollama.com/
-
-### 6. Download the language model
+### Step 5: Download the Ollama model
 
 ```bash
 ollama pull llama3.2:3b
 ```
 
-Make sure the Ollama service is running.
+Make sure Ollama is running before starting the application.
 
-### 7. Run PromptLab
+### Step 6: Run the application
 
 ```bash
 python -m streamlit run app.py
@@ -89,47 +235,58 @@ python -m streamlit run app.py
 
 The application will open in your browser.
 
-## 🧪 Prompting Techniques
+---
 
-| Technique | Description |
-|---|---|
-| Zero-shot | Generate a response without providing examples |
-| One-shot | Provide one example to guide the response |
-| Few-shot | Provide multiple examples to guide the response |
+## 📦 Dependencies
 
-## 📊 Performance Monitoring
+The project uses the following Python packages:
 
-PromptLab tracks:
+```text
+streamlit
+ollama
+tiktoken
+```
 
-- Estimated input tokens
-- Actual input tokens reported by Ollama
-- Actual output tokens reported by Ollama
-- Response generation time
-- Configured input and output token budgets
+These dependencies are listed in `requirements.txt`.
 
-**Note:** Tiktoken uses the `o200k_base` encoding for estimation. It does not exactly match the Llama 3.2 tokenizer.
+Install them using:
 
-## 🎯 Project Objective
+```bash
+python -m pip install -r requirements.txt
+```
 
-The objective of PromptLab is to understand and practically explore:
+---
 
-- Prompt engineering fundamentals
-- Large Language Models
-- Local model inference
-- Tokenization and context windows
-- Temperature and generation parameters
-- LLM performance monitoring
-- Building AI applications with Python
+## 🎯 Project Objectives
+
+This project was developed to gain practical experience with:
+
+- Generative AI and Large Language Models
+- Prompt engineering strategies
+- Local LLM execution using Ollama
+- Tokenization and token management
+- Model parameter configuration
+- Building interactive AI applications
+- Monitoring LLM response performance
+- Experimenting with different prompting techniques
+
+---
 
 ## 🔮 Future Enhancements
 
-- Support for multiple local LLMs
-- Conversation history and memory
-- Retrieval-Augmented Generation (RAG)
-- Web search integration
-- Response quality evaluation
-- AI response comparison across models
+- Compare responses across multiple LLM models.
+- Introduce advanced prompt templates.
+- Implement conversation history.
+- Add prompt evaluation and response-quality scoring.
+- Integrate Retrieval-Augmented Generation (RAG).
+- Support additional local language models.
+- Add side-by-side comparisons of Zero-shot, One-shot, and Few-shot responses.
+
+---
 
 ## 👩‍💻 Author
 
-Developed as a hands-on Generative AI learning project to explore prompt engineering and local LLM applications.
+Developed as part of my hands-on learning journey in **Generative AI, Prompt Engineering, and AI Engineering**.
+
+If you find this project useful, please consider giving the repository a ⭐.
+
